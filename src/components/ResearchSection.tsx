@@ -19,6 +19,7 @@ export const ResearchSection: React.FC = () => {
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left 8 Cols: NC State Research Narrative */}
           <SpotlightCard
+            ornament="holly"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -86,6 +87,7 @@ export const ResearchSection: React.FC = () => {
 
           {/* Right 4 Cols: Fibonacci-Heap Overlay Topology Diagram */}
           <SpotlightCard
+            ornament="bauble"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}

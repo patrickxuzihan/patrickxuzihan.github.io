@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { ProjectItem } from './data/portfolio';
+import { HolidayContext } from './context/HolidayContext';
 import { HexMatrixBackground } from './components/HexMatrixBackground';
+import { SnowfallOverlay } from './components/SnowfallOverlay';
+import { HolidaySceneCard } from './components/HolidayElements';
 import { Navbar } from './components/Navbar';
 import { VibeMotionHero } from './components/VibeMotionHero';
 import { ResearchSection } from './components/ResearchSection';
@@ -14,23 +17,30 @@ import { Footer } from './components/Footer';
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [holidayEnabled, setHolidayEnabled] = useState<boolean>(true);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#F5F5F7] text-[#1D1D1F]">
+    <HolidayContext.Provider value={holidayEnabled}>
+      <MotionConfig reducedMotion="user">
+        <div className="relative min-h-screen bg-[#F5F5F7] text-[#1D1D1F]">
         {/* Interactive Daylight Hexadecimal Register Canvas */}
         <HexMatrixBackground />
+        {holidayEnabled && <SnowfallOverlay />}
 
         <div className="relative z-10">
-          <Navbar />
+          <Navbar
+            holidayEnabled={holidayEnabled}
+            onToggleHoliday={() => setHolidayEnabled((prev) => !prev)}
+          />
 
           <main>
-            <VibeMotionHero />
+            <VibeMotionHero holidayEnabled={holidayEnabled} />
             <ResearchSection />
             <ProjectsBentoSection onSelectProject={setSelectedProject} />
             <MarketPulseSection />
             <ExperienceSkillsBento />
-            <LifestyleContactBento />
+            <LifestyleContactBento holidayEnabled={holidayEnabled} />
+            {holidayEnabled && <HolidaySceneCard />}
           </main>
 
           <Footer />
@@ -40,8 +50,9 @@ export function App() {
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
         />
-      </div>
-    </MotionConfig>
+        </div>
+      </MotionConfig>
+    </HolidayContext.Provider>
   );
 }
 

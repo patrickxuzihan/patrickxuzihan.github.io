@@ -3,9 +3,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { lifestyleItems, profile } from '../data/portfolio';
 import { CS2ReflexCard } from './CS2ReflexCard';
+import { ScarfPortrait } from './HolidayElements';
 import { SpotlightCard } from './SpotlightCard';
 
-export const LifestyleContactBento: React.FC = () => {
+interface LifestyleContactBentoProps {
+  holidayEnabled: boolean;
+}
+
+export const LifestyleContactBento: React.FC<LifestyleContactBentoProps> = ({
+  holidayEnabled,
+}) => {
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [melbourneTime, setMelbourneTime] = useState('');
   const [copied, setCopied] = useState(false);
@@ -57,13 +64,14 @@ export const LifestyleContactBento: React.FC = () => {
           {/* 5 Cols: Clean 4-Photo Gallery Bento */}
           <SpotlightCard
             noPadding
+            ornament="bow"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-5 flex flex-col justify-between overflow-hidden"
+            className="lg:col-span-5 flex flex-col justify-between"
           >
-            <div className="relative h-72 sm:h-80 w-full overflow-hidden bg-[#F5F5F7]">
+            <div className="relative h-72 sm:h-80 w-full overflow-hidden rounded-t-[28px] bg-[#F5F5F7]">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activePhoto.id}
@@ -94,7 +102,7 @@ export const LifestyleContactBento: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-2.5 p-3.5 bg-white">
+            <div className="grid grid-cols-4 gap-2.5 rounded-b-[28px] bg-white p-3.5">
               {lifestyleItems.map((item, idx) => {
                 const selected = idx === activePhotoIdx;
                 return (
@@ -128,6 +136,7 @@ export const LifestyleContactBento: React.FC = () => {
           {/* 4 Cols: Clean Warm Stone Contact Card */}
           <SpotlightCard
             variant="stone"
+            ornament="bells"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -136,13 +145,12 @@ export const LifestyleContactBento: React.FC = () => {
           >
             <div>
               <div className="flex items-center gap-3.5">
-                <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-black/[0.08] bg-white">
-                  <img
-                    src={profile.portraitUrl}
-                    alt={profile.name}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
+                <ScarfPortrait
+                  src={profile.portraitUrl}
+                  alt={profile.name}
+                  size="md"
+                  holidayEnabled={holidayEnabled}
+                />
                 <div>
                   <h3 className="text-lg font-semibold text-[#1D1D1F]">
                     Get in touch

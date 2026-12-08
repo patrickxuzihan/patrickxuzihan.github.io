@@ -22,6 +22,7 @@ export const ExperienceSkillsBento: React.FC = () => {
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left 7 Cols: Clean Hairline Experience List */}
           <SpotlightCard
+            ornament="pine"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -123,6 +124,7 @@ export const ExperienceSkillsBento: React.FC = () => {
           {/* Right 5 Cols: Stacked Education + Typographic Stack */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <SpotlightCard
+              ornament="holly"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
@@ -156,6 +158,7 @@ export const ExperienceSkillsBento: React.FC = () => {
             </SpotlightCard>
 
             <SpotlightCard
+              ornament="candy"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}

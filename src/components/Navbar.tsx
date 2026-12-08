@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Snowflake, X } from 'lucide-react';
 import { profile } from '../data/portfolio';
+
+interface NavbarProps {
+  holidayEnabled: boolean;
+  onToggleHoliday: () => void;
+}
 
 const navItems = [
   { id: 'keynote', label: 'Keynote' },
@@ -11,7 +16,10 @@ const navItems = [
   { id: 'about', label: 'About' },
 ];
 
-export const Navbar: React.FC = () => {
+export const Navbar: React.FC<NavbarProps> = ({
+  holidayEnabled,
+  onToggleHoliday,
+}) => {
   const [activeId, setActiveId] = useState<string>('keynote');
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -97,24 +105,42 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#1D1D1F] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#333336]"
-          >
-            <span>CV</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleHoliday}
+              aria-label="Toggle winter snowfall and holiday decorations"
+              aria-pressed={holidayEnabled}
+              title={holidayEnabled ? 'Turn off winter mode' : 'Turn on winter mode'}
+              className={[
+                'flex h-8 w-8 items-center justify-center rounded-full border transition',
+                holidayEnabled
+                  ? 'border-[#0071E3]/25 bg-[#0071E3]/10 text-[#0071E3] hover:bg-[#0071E3]/15'
+                  : 'border-black/[0.08] bg-white/80 text-[#6E6E73] hover:text-[#1D1D1F]',
+              ].join(' ')}
+            >
+              <Snowflake className="h-3.5 w-3.5" />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] bg-white/80 text-[#1D1D1F] md:hidden"
-          >
-            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#1D1D1F] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#333336]"
+            >
+              <span>CV</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] bg-white/80 text-[#1D1D1F] md:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </div>
 

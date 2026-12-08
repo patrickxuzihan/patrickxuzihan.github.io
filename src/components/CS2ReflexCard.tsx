@@ -38,7 +38,7 @@ export const CS2ReflexCard: React.FC = () => {
   };
 
   return (
-    <SpotlightCard className="lg:col-span-3 flex flex-col justify-between">
+    <SpotlightCard ornament="candy" className="lg:col-span-3 flex flex-col justify-between">
       <div>
         <div className="flex items-baseline justify-between">
           <h3 className="text-base font-semibold text-[#1D1D1F]">

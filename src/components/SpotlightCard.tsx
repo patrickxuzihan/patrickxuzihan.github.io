@@ -1,11 +1,13 @@
 import React from 'react';
 import { motion, HTMLMotionProps } from 'framer-motion';
+import { CardHolidayTrim, OrnamentVariant } from './HolidayElements';
 
 interface SpotlightCardProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;
   className?: string;
   variant?: 'white' | 'stone';
   noPadding?: boolean;
+  ornament?: OrnamentVariant;
 }
 
 /**
@@ -17,6 +19,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   className = '',
   variant = 'white',
   noPadding = false,
+  ornament = 'holly',
   onClick,
   ...rest
 }) => {
@@ -29,7 +32,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
     <motion.div
       onClick={onClick}
       className={[
-        'relative overflow-hidden rounded-[28px] border backdrop-blur-xl transition-all duration-300',
+        'relative rounded-[28px] border backdrop-blur-xl transition-all duration-300',
         surfaceClass,
         onClick
           ? 'cursor-pointer hover:-translate-y-0.5 hover:border-black/[0.12] hover:shadow-[0_16px_40px_rgba(0,0,0,0.07)]'
@@ -39,6 +42,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       ].join(' ')}
       {...rest}
     >
+      <CardHolidayTrim variant={ornament} />
       {children}
     </motion.div>
   );

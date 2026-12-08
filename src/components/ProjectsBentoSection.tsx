@@ -44,6 +44,7 @@ export const ProjectsBentoSection: React.FC<ProjectsBentoSectionProps> = ({
 
           {/* Row 1 Right (5 cols): iFLYTEK Production Pipeline */}
           <SpotlightCard
+            ornament="pine"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}

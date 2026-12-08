@@ -1,10 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Player, PlayerRef } from '@remotion/player';
-import { ArrowUpRight, Check, Copy, Pause, Play, RotateCcw } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Gift, Pause, Play, RotateCcw } from 'lucide-react';
 import { keynoteChapters, profile } from '../data/portfolio';
 import { AppleKeynoteComposition } from './AppleKeynoteComposition';
+import { CardHolidayTrim, ScarfPortrait } from './HolidayElements';
 
-export const VibeMotionHero: React.FC = () => {
+interface VibeMotionHeroProps {
+  holidayEnabled: boolean;
+}
+
+export const VibeMotionHero: React.FC<VibeMotionHeroProps> = ({
+  holidayEnabled,
+}) => {
   const playerRef = useRef<PlayerRef>(null);
   const [currentFrame, setCurrentFrame] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -73,13 +80,23 @@ export const VibeMotionHero: React.FC = () => {
         {/* Clean Editorial Intro Header */}
         <div className="flex flex-col gap-6 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="flex items-baseline gap-3">
-              <h1 className="text-4xl font-bold tracking-[-0.035em] text-[#1D1D1F] sm:text-5xl">
-                {profile.name}
-              </h1>
-              <span className="text-sm font-medium text-[#86868B]">
-                {profile.chineseName} · {profile.preferredName}
-              </span>
+            <div className="flex items-center gap-3.5">
+              {holidayEnabled && (
+                <ScarfPortrait
+                  src={profile.portraitUrl}
+                  alt={profile.name}
+                  size="sm"
+                  holidayEnabled={holidayEnabled}
+                />
+              )}
+              <div className="flex items-baseline gap-3">
+                <h1 className="text-4xl font-bold tracking-[-0.035em] text-[#1D1D1F] sm:text-5xl">
+                  {profile.name}
+                </h1>
+                <span className="text-sm font-medium text-[#86868B]">
+                  {profile.chineseName} · {profile.preferredName}
+                </span>
+              </div>
             </div>
 
             <p className="mt-3 text-base leading-relaxed text-[#515154] sm:text-[17px]">
@@ -143,7 +160,8 @@ export const VibeMotionHero: React.FC = () => {
         </div>
 
         {/* Prominent Apple Keynote Remotion Stage */}
-        <div className="rounded-[32px] border border-black/[0.07] bg-white/90 p-2.5 sm:p-3.5 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.12)] backdrop-blur-xl">
+        <div className="relative rounded-[32px] border border-black/[0.07] bg-white/90 p-2.5 sm:p-3.5 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.12)] backdrop-blur-xl">
+          <CardHolidayTrim variant="pine" showBottomAccent />
           <div className="overflow-hidden rounded-[24px] border border-black/[0.05] bg-[#F5F5F7]">
             <Player
               ref={playerRef}
@@ -192,6 +210,22 @@ export const VibeMotionHero: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-between gap-2 sm:justify-end">
+              {holidayEnabled && (
+                <a
+                  href="#holiday-scene"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document
+                      .getElementById('holiday-scene')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#0071E3]/20 bg-[#0071E3]/8 px-2.5 py-1 text-[11px] font-medium text-[#0071E3] transition hover:bg-[#0071E3]/14"
+                >
+                  <Gift className="h-3 w-3" />
+                  <span>Unwrap Gifts</span>
+                </a>
+              )}
+
               <span className="font-mono text-[11px] tabular-nums text-[#86868B]">
                 {(currentFrame / 60).toFixed(1)}s / 12.0s
               </span>

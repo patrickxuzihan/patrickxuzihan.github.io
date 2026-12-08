@@ -191,7 +191,7 @@ export const MarketPulseSection: React.FC = () => {
         {/* 12-Col Bento: 7-Col Value-Chain Constellation + 5-Col Factor Radar & Dossier */}
         <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left 7 Cols: Interactive Industrial Value-Chain Map */}
-          <SpotlightCard className="lg:col-span-7 flex flex-col justify-between">
+          <SpotlightCard ornament="bauble" className="lg:col-span-7 flex flex-col justify-between">
             <div>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -456,7 +456,7 @@ export const MarketPulseSection: React.FC = () => {
           </SpotlightCard>
 
           {/* Right 5 Cols: 5-Axis Factor Profile & Catalyst Dossier */}
-          <SpotlightCard className="lg:col-span-5 flex flex-col justify-between">
+          <SpotlightCard ornament="bells" className="lg:col-span-5 flex flex-col justify-between">
             <div>
               {/* Selected Stock Header */}
               <div className="flex items-start justify-between gap-2">
