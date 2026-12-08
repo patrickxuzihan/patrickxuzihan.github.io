@@ -1,96 +1,93 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>My Portfolio | Home</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- 引入外部 CSS 文件 -->
-  <!-- 相对路径：当前 index.html 与 styles/ 在同级，所以直接写 styles/main.css -->
-  <link rel="stylesheet" href="styles/main.css">
-  <!-- 引入 Font Awesome 图标库 (CDN) -->
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
-        integrity="sha512-9NyQT4/6nO7rx1ge6iPYMXYQwhpOLj/Qnl/3N8DihVa0QCO5p1dJmU2B5nJjtRzE7PeItLBpC9cTx6S3b3XNCw=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer" />
-</head>
-<body>
-  <!-- Header 区域 -->
-  <header>
-    <div class="header-content">
-      <div class="logo-and-name">
-        <div class="logo">
-          <!-- 相对路径：images/ 与 index.html 同级 -->
-          <img src="images/index-logo.jpg" alt="My Logo">
-        </div>
-        <div class="name">Zihan Xu</div>
-      </div>
-      <nav class="main-nav">
-        <ul>
-          <!-- Home (当前页面) -->
-          <li><a href="index.html">Home</a></li>
-  
-          <!-- About Me (在 aboutme/ 文件夹下) -->
-          <li><a href="aboutme/aboutme.html">About Me</a></li>
-  
-          <!-- Contact (在 contact/ 文件夹下) -->
-          <li><a href="contact/contact.html">Contact</a></li>
-  
-          <!-- Experience Dropdown (顶层不可点击，href="#") -->
-          <li class="dropdown">
-            <a href="#">
-              Experience <span class="arrow">&#9662;</span>
-            </a>
-            <ul class="dropdown-menu">
-              <!-- internship, research 都在 experience/ 子文件夹下 -->
-              <li><a href="experience/internship/internship.html">Internship</a></li>
-              <li><a href="experience/research/research.html">Research</a></li>
-            </ul>
-          </li>
-  
-          <!-- Projects Dropdown (顶层不可点击，href="#") -->
-          <li class="dropdown">
-            <a href="#">
-              Projects <span class="arrow">&#9662;</span>
-            </a>
-            <ul class="dropdown-menu">
-              <!-- personalProject 和 schoolProject 在 project/personal & project/school 下 -->
-              <li><a href="project/personal/personalProject.html">Personal</a></li>
-              <li><a href="project/school/schoolProject.html">School</a></li>
-            </ul>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zihan Xu (徐梓汉) — AI, Computer Vision &amp; Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Zihan Xu (徐梓汉 / Patrick Xu) — Master of IT at the University of Melbourne &amp; UW-Madison CS alumnus. Research in physiological computer vision (iFLYTEK, compression-resilient breathing), Fibonacci-Heap P2P streaming (NC State), and distributed systems."
+    />
+    <meta name="author" content="Zihan Xu (徐梓汉, Patrick Xu)" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://patrickxuzihan.github.io/" />
 
-  <!-- Main 主体部分 -->
-  <main>
-    <!-- 第一部分：全宽淡黄色背景，内部分左右布局 -->
-    <section class="intro-section">
-      <div class="intro-content">
-        <!-- 左侧：大圆形照片区域 -->
-        <!-- index-chunk1.JPG 也在 images/ 下 -->
-        <div class="intro-photo">
-          <img src="images/index-chunk1.JPG" alt="My Photo">
-        </div>
-        <!-- 右侧：介绍文字 -->
-        <div class="intro-text">
-          <h2>When I can’t sleep, I don’t count sheep or stars; I count the mistakes I made.</h2>
-          <p>
-            <cite class="indented-cite">
-              --For my four year college life.
-            </cite>
-          </p>
-        </div>
-      </div>
-    </section>
-    <!-- 可根据需要继续添加其它内容 -->
-  </main>
+    <!-- Google Search Console verification: paste <meta name="google-site-verification" content="..." /> below -->
 
-  <!-- Footer 页脚 -->
-  <footer>
-    <p>&copy; 2025 Zihan Xu. All rights reserved.</p>
-  </footer>
-</body>
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Zihan Xu (徐梓汉) — AI, Computer Vision &amp; Software Engineer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Zihan Xu (Patrick Xu) — University of Melbourne M.IT, UW-Madison CS, iFLYTEK Algorithm Research Intern, NC State GEARS Research."
+    />
+    <meta property="og:url" content="https://patrickxuzihan.github.io/" />
+    <meta property="og:image" content="https://patrickxuzihan.github.io/images/portrait.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zihan Xu (徐梓汉) — AI, Computer Vision &amp; Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="AI, Computer Vision, Physiological Signal Processing &amp; Software Engineering portfolio of Zihan Xu."
+    />
+    <meta name="twitter:image" content="https://patrickxuzihan.github.io/images/portrait.jpg" />
+
+    <!-- Schema.org Person Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Zihan Xu",
+        "alternateName": ["Patrick Xu", "徐梓汉"],
+        "url": "https://patrickxuzihan.github.io/",
+        "image": "https://patrickxuzihan.github.io/images/portrait.jpg",
+        "jobTitle": "AI, Computer Vision & Software Engineer",
+        "email": "mailto:zxu17667@student.unimelb.edu.au",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Melbourne"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Wisconsin-Madison"
+        },
+        "sameAs": [
+          "https://github.com/patrickxuzihan",
+          "https://linkedin.com/in/zihan-xu"
+        ]
+      }
+    </script>
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23FFFFFF' stroke='%23D2D2D7' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%231D1D1F' font-family='-apple-system, BlinkMacSystemFont, sans-serif' font-weight='700' font-size='25' letter-spacing='-1'%3EZX%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased bg-[#F5F5F7] text-[#1D1D1F]">
+    <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Zihan Xu (徐梓汉 · Patrick Xu) — AI, Computer Vision &amp; Software Engineer</h1>
+        <p>
+          Master of Information Technology student at the University of Melbourne and B.S. in Computer Science alumnus from the University of Wisconsin-Madison.
+          Research and engineering across physiological computer vision (iFLYTEK, camera-based breathing measurement under video compression),
+          Fibonacci-Heap hybrid P2P live streaming (North Carolina State University, advised by Prof. Khaled Harfoush), and distributed data systems.
+        </p>
+        <p>
+          <a href="./Zihan_Xu_CV.pdf">Download CV (PDF)</a> ·
+          <a href="https://github.com/patrickxuzihan">GitHub</a> ·
+          <a href="https://linkedin.com/in/zihan-xu">LinkedIn</a>
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

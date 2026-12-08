@@ -1,0 +1,48 @@
+import { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { ProjectItem } from './data/portfolio';
+import { HexMatrixBackground } from './components/HexMatrixBackground';
+import { Navbar } from './components/Navbar';
+import { VibeMotionHero } from './components/VibeMotionHero';
+import { ResearchSection } from './components/ResearchSection';
+import { ProjectsBentoSection } from './components/ProjectsBentoSection';
+import { MarketPulseSection } from './components/MarketPulseSection';
+import { ExperienceSkillsBento } from './components/ExperienceSkillsBento';
+import { LifestyleContactBento } from './components/LifestyleContactBento';
+import { DetailModal } from './components/DetailModal';
+import { Footer } from './components/Footer';
+
+export function App() {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#F5F5F7] text-[#1D1D1F]">
+        {/* Interactive Daylight Hexadecimal Register Canvas */}
+        <HexMatrixBackground />
+
+        <div className="relative z-10">
+          <Navbar />
+
+          <main>
+            <VibeMotionHero />
+            <ResearchSection />
+            <ProjectsBentoSection onSelectProject={setSelectedProject} />
+            <MarketPulseSection />
+            <ExperienceSkillsBento />
+            <LifestyleContactBento />
+          </main>
+
+          <Footer />
+        </div>
+
+        <DetailModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      </div>
+    </MotionConfig>
+  );
+}
+
+export default App;
